@@ -551,3 +551,19 @@ That's all for today then, might not do much other than a devlog update tomorrow
 
 No thanksgiving work today.
 Or the next since I slept in too long and have second thanksgiving soup night.
+
+
+DAY 23: 11/28/26
+3:07PM: I caught myself thinking that I don't have much more to do, then I remembered I still haven't added tutorials, the lockout function for lower
+tiers, or the "dominant element" function. (also sounds, which for now I might record a bunch of stuff with my mouth and items around the house)
+Now. Where do I want to start?
+let's go with the lockout function. The goal is to make it so if the highest tier I've unlocked (say T3) hits 100, I should no longer be able to progress 
+two tiers lower (in T1). How do I do that? Well, I already have a "big_tier" variable tracking the highest accessed tier (for pure), could I make 
+that into game.big_tier so anything can change and access it and use that in the increment function? Let's try.
+
+3:32PM: I did it. I think.
+It was not quite as simple as I thought, but it does work now. once you progress Tier 3 Tier 1 is no longer accessible. I also updated it so once a node 
+reaches 100 it stops decrementing lower tiers.
+Now, if you somehow drain a Tier 2 or higher BACK down to 1 it does unreveal, but I'm not sure that's possible most of the time.
+...I need to move where the value displays and maybe add a limit on how far pure is allowed to go before advancing a tier...
+Future Talon Problems! (man that guy hates me sometimes)

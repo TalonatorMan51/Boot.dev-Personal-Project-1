@@ -110,7 +110,6 @@ def handle_game(screen, events, mouse_pos, nodes, settings):
 
     active_nodes: list[Node] = []
     pure_nodes: list[Node] = []
-    big_tier = 0
     for node in nodes:
 
         #check if unlocked
@@ -122,15 +121,15 @@ def handle_game(screen, events, mouse_pos, nodes, settings):
                     continue
 
             #check highest tier
-            if node.tier > big_tier:
-                big_tier = node.tier
+            if node.tier > game.big_tier:
+                game.big_tier = node.tier
 
             #add to active list
             active_nodes.append(node)
 
     #if node tier is at least lower 2 than highest active tier, do not include for pure to pull from.
     for active in active_nodes:
-        if active.tier >= (big_tier - 1):
+        if active.tier >= (game.big_tier - 1):
             pure_nodes.append(active)
 
     #Pure node flashes red if insufficient mana of all needed types

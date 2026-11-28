@@ -1,5 +1,6 @@
 import pygame
 from clickables import *
+from settings import *
 
 def create_nodes() -> list[Node]:
     #Tier 1
@@ -81,12 +82,12 @@ def reg_increment(node:Node, pure:PureNode):
                 return
             elif node.is_unlocked:
                 sufficient_ct += 1
-        if sufficient_ct == len(node.parents):
+        if sufficient_ct == len(node.parents) and node.value < 100:
             for parent in node.parents:
                 parent.value -= pure.value
     if allowed:
         if pure.value <= 1:
             node.value += 1
-        else:
+        elif node.tier >= (game.big_tier - 1):
             node.value += int((pure.value/node.tier))
 

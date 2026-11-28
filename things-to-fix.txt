@@ -1,1 +1,1 @@
-No known bugs at the moment!
+If a T3 drains a T2 far enough, it Unreveals the T2

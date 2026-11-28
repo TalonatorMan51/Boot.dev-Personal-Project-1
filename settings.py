@@ -19,6 +19,9 @@ class Game:
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
         self.pending_resolution = None
 
+        #highest tier tracking
+        self.big_tier = 0
+
         #Pure node flash handling
         self.PURE_FLASH = False
         self.flash_dur = 500
