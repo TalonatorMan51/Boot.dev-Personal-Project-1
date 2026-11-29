@@ -567,3 +567,7 @@ reaches 100 it stops decrementing lower tiers.
 Now, if you somehow drain a Tier 2 or higher BACK down to 1 it does unreveal, but I'm not sure that's possible most of the time.
 ...I need to move where the value displays and maybe add a limit on how far pure is allowed to go before advancing a tier...
 Future Talon Problems! (man that guy hates me sometimes)
+
+
+DAY 24: 11/29/26
+2:18PM: Simple day today, I moved the value of the nodes. Now Higher values can fit in the node!

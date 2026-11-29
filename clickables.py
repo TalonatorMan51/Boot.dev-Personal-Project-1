@@ -77,10 +77,13 @@ class Node(Clickable):
         else:
             pygame.draw.circle(screen, current_color, self.position, self.radius)
 
-            FONT = pygame.font.Font("assets/COPRGTB.TTF", 18)
-            text_surf = FONT.render(f"{self.name}:{self.value}", True, "black")
-            text_rect = text_surf.get_rect(center=self.position)
+            FONT = pygame.font.Font("assets/COPRGTB.TTF", 20)
+            text_surf = FONT.render(f"{self.name}:", True, "black")
+            text_surf2 = FONT.render(f"{self.value}", True, "black")
+            text_rect = text_surf.get_rect(center=(self.x, self.y - 5))
+            text_rect2 = text_surf2.get_rect(center = (self.x, self.y + 15))
             screen.blit(text_surf, text_rect)
+            screen.blit(text_surf2, text_rect2)
 
     def draw_lines(self, screen: pygame.Surface):
         #variable for having always visible lines, if final version does not have it, it will be removed.
