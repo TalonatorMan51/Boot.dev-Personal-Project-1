@@ -63,7 +63,7 @@ class Node(Clickable):
     def draw(self, screen: pygame.Surface):
         current_color = self.hover_color if self.is_hovered else self.color
 
-        if self.tier > 1 and self.value <= 1:
+        if self.tier > 1 and self.value <= 1 and game.hide_toggle:
             pygame.draw.circle(screen, "black", self.position, self.radius)
 
             FONT = pygame.font.Font("assets/COPRGTB.TTF", 36)
@@ -74,10 +74,21 @@ class Node(Clickable):
             if self.is_unlocked:
                 pygame.draw.circle(screen, "white", self.position, self.radius, 5)
 
+        elif len(self.name) > 7:
+            pygame.draw.circle(screen, current_color, self.position, self.radius)
+
+            FONT = pygame.font.Font("assets/COPRGTB.TTF", 15)
+            text_surf = FONT.render(f"{self.name}:", True, "black")
+            text_surf2 = FONT.render(f"{self.value}", True, "black")
+            text_rect = text_surf.get_rect(center=(self.x, self.y - 5))
+            text_rect2 = text_surf2.get_rect(center = (self.x, self.y + 15))
+            screen.blit(text_surf, text_rect)
+            screen.blit(text_surf2, text_rect2)
+
         else:
             pygame.draw.circle(screen, current_color, self.position, self.radius)
 
-            FONT = pygame.font.Font("assets/COPRGTB.TTF", 20)
+            FONT = pygame.font.Font("assets/COPRGTB.TTF", 18)
             text_surf = FONT.render(f"{self.name}:", True, "black")
             text_surf2 = FONT.render(f"{self.value}", True, "black")
             text_rect = text_surf.get_rect(center=(self.x, self.y - 5))
@@ -89,7 +100,7 @@ class Node(Clickable):
         #variable for having always visible lines, if final version does not have it, it will be removed.
         line_current = LINE_HOVER_COLOR if self.is_hovered else LINE_COLOR
 
-        if self.is_hovered and (self.is_unlocked or self.value > 1):
+        if self.is_hovered and (self.is_unlocked or self.value > 1 or not game.hide_toggle):
             for parent in self.parents:
                 pygame.draw.line(screen, LINE_HOVER_COLOR, (self.x, (self.y + self.radius - 3)), (parent.x, (parent.y - parent.radius + 3)), width = 3)
 

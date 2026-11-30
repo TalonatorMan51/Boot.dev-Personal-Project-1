@@ -18,6 +18,7 @@ class Game:
         self.SCREEN_HEIGHT = 1080
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
         self.pending_resolution = None
+        self.hide_toggle = True #Toggle discovery aspect for dev purposes
 
         #highest tier tracking
         self.big_tier = 0

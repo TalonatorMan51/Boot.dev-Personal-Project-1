@@ -571,3 +571,9 @@ Future Talon Problems! (man that guy hates me sometimes)
 
 DAY 24: 11/29/26
 2:18PM: Simple day today, I moved the value of the nodes. Now Higher values can fit in the node!
+
+
+DAY 25: 11/30/26
+2:55PM: I added some more Tier 3s and adjusted some existing ones today. I think I'm happy with T3 now, T4 will be added later probably including things 
+like gravity, construction (I know it's silly), clock/clockwork, and space maybe?
+I'll figure it out.
