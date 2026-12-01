@@ -577,3 +577,7 @@ DAY 25: 11/30/26
 2:55PM: I added some more Tier 3s and adjusted some existing ones today. I think I'm happy with T3 now, T4 will be added later probably including things 
 like gravity, construction (I know it's silly), clock/clockwork, and space maybe?
 I'll figure it out.
+
+
+No work today, I stayed up, slept in, and now don't have time...
+Tomorrow and over the next few days though, We'll work on T4s, tutorials, limits on pure, T5s and Saves.
