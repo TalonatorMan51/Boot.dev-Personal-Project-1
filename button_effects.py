@@ -70,3 +70,7 @@ def res_4k():
 
 
 #Helper functions
+
+def clear_tutorial():
+    game.tutorials_seen.append(game.tutorial_flag)
+    game.tutorial_flag = 0

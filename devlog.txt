@@ -584,3 +584,33 @@ Tomorrow and over the next few days though, We'll work on T4s, tutorials, limits
 
 I've done horrible things. I stayed in bed till 3, and finished my usual "morning" routine until 4. I once again have to pick which of the things I need 
 to do today that I can delay or skip, and this is the one. Fuck.
+
+
+DAY 25: 12/3/26
+3:52PM Alrighty, Less of a late start today I have less I need to do so more time to progress here.
+The list of to-dos are simple: Tutorials, T4s, T5s and the "concept" mechanic (I'll explain that when I get there), Save Game.
+There are other things but those are the main ones I want done before I move on from constant focus on the project.
+I'm going to start today by making some progress towards Tutorials.
+How I'm gonna do that, I'm not certain. This is gonna be a big one that theres no way I finish in one day.
+So. How do I want to implement it?
+Do I make a class? what are the pros and cons there?
+ I'd say pros include that I'm familiar with classes in this project, I can make each separate tutorial an object, or include a bunck of methods/functions
+ for each tutorial.
+ Cons though include that a class feels clunky for tutorials. Not exactly convenient for having pop-up text boxes when certain requirements are met...
+So maybe I go with a bunch of separate functions, one for each tutorial?
+ Also seems clunky.
+My other thought is one big tutorial function. But to make it work might still be weird...
+My Idea is to make a function that takes an input of a game property, a "flag" of sorts.
+This flag starts at 0 or None, the function will, if the flag is 0/None, do nothing.
+But if the flag is 1 or higher it will activate the associated tutorial.
+Much like my gamestate handlers this would need to be called every tick (so popping it into the GAME handler should work reasonably well)
+and if the flag is set to say 1, it will draw the big ol rectangle with the tutorial explaining how to scroll the screen with WASD and draw a button
+that sets the flag back to 0 (no tutorial). I might want to include a "completed flags" list, or something that it can check if this tutorial has been 
+cleared yet to make sure players don't reactivate the tutorials. Then I can add a button to settings to "reset" the tutorials or maybe access a unique
+tutorial viewing menu. (probably the first one though since that's easier I think)
+I'll be honset, typing this out actually let me figure out what the hell I'm gonna do here. Seems less daunting now.
+
+4:52PM Wow, an hour on the dot. Neat.
+I got the framework in place now!
+just need to write the tutorials (and hope I don't have to figure out multiple page tutorials)!
+That's a tomorrow thing though, I'm happy with today.
