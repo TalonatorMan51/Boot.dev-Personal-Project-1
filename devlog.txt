@@ -614,3 +614,13 @@ I'll be honset, typing this out actually let me figure out what the hell I'm gon
 I got the framework in place now!
 just need to write the tutorials (and hope I don't have to figure out multiple page tutorials)!
 That's a tomorrow thing though, I'm happy with today.
+
+
+DAY 26: 12/4/26
+3:16PM: I'm gonna set a minimum goal for this bit, 1 tutorial written and coded to pop up at the correct time per day (or only written or pop up coded 
+if it takes way too long for some reason.)
+Todays tutorial: Welcome and panning the camera.
+
+3:31PM: Didn't take too long, though I did break it twice and have to figure out how to fix it...
+I'm happy to leave that there for now. Tomorrow will be more involved as the next tutorial is T1s and pure (which I want to enable if pure gets clicked,
+OR if a T1 gets clicked after seeing the first one. I think...)
