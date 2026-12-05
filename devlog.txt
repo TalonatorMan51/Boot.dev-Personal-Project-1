@@ -624,3 +624,6 @@ Todays tutorial: Welcome and panning the camera.
 3:31PM: Didn't take too long, though I did break it twice and have to figure out how to fix it...
 I'm happy to leave that there for now. Tomorrow will be more involved as the next tutorial is T1s and pure (which I want to enable if pure gets clicked,
 OR if a T1 gets clicked after seeing the first one. I think...)
+
+
+Well, I got a very late start today so I guess no progress today, which sucks.
