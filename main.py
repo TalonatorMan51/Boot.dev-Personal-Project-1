@@ -20,9 +20,12 @@ def main():
     options_menu = create_options()
     resolution_select = create_res()
     nodes = create_nodes()
+    #Button creation for special buttons
     settings = Button("@", 50, 50, "#8a00f8", "#9d37f1", effect = options_button, 
                      height = 30, width = 30, font_size = 25, font_file = "assets/webdings.ttf")
     clear_button = Button("clear", (game.SCREEN_WIDTH / 3.2)/ 2 + 75 , (game.SCREEN_HEIGHT / 1.8) + 35, "#8a00f8", "#9d37f1", effect = clear_tutorial,
+                           height = 50, width = 100, font_size = (game.SCREEN_WIDTH // 120))
+    disable_button = Button("disable", (game.SCREEN_WIDTH / 3.2)/ 2 + 200 , (game.SCREEN_HEIGHT / 1.8) + 35, "#8a00f8", "#9d37f1", effect = disable_tutorial,
                            height = 50, width = 100, font_size = (game.SCREEN_WIDTH // 120))
 
 
@@ -57,7 +60,7 @@ def main():
         elif game.state == GameState.OPTIONS:
             handle_options(screen, events, mouse_pos, options_menu, resolution_select)
         elif game.state == GameState.GAME:
-            handle_game(screen, events, mouse_pos, nodes, settings, clear_button)
+            handle_game(screen, events, mouse_pos, nodes, settings, clear_button, disable_button)
 
         #Display and dt (which is unused right now)
         dt = clock.tick(60) / 1000
@@ -102,7 +105,7 @@ def handle_options(screen, events, mouse_pos, options_menu, resolution_select):
         draw_options(screen, resolution_select)
 
 
-def handle_game(screen, events, mouse_pos, nodes, settings, clear_button):    
+def handle_game(screen, events, mouse_pos, nodes, settings, clear_button, disable_button):    
     pure_node = nodes[0]
 
 
@@ -111,6 +114,8 @@ def handle_game(screen, events, mouse_pos, nodes, settings, clear_button):
     settings.check_hover(mouse_pos)
     if game.tutorial_flag != 0:
         clear_button.check_hover(mouse_pos)
+        if game.tutorial_flag == 3:
+            disable_button.check_hover(mouse_pos)
 
     active_nodes: list[Node] = []
     pure_nodes: list[Node] = []
@@ -149,8 +154,12 @@ def handle_game(screen, events, mouse_pos, nodes, settings, clear_button):
         for node in nodes:
             if node.is_clicked(event):
                 if node.type == ClickType.NODE:
+                    if 2 not in game.tutorials_seen and 3 not in game.tutorials_seen:
+                        game.tutorial_flag = 3
                     reg_increment(node, pure_node)
                 if node.type == ClickType.PURE:
+                    if 2 not in game.tutorials_seen:
+                        game.tutorial_flag = 2
                     flash = pure_increment(node, pure_nodes)
                     if flash == 1:
                         pure_node.hover_color = "#bb293f"
@@ -159,8 +168,10 @@ def handle_game(screen, events, mouse_pos, nodes, settings, clear_button):
                         game.flash_start = pygame.time.get_ticks()
         if settings.is_clicked(event):
             settings.click()
-        if clear_button.is_clicked(event) and game.tutorial_flag != 0:
+        if clear_button.is_clicked(event):
             clear_button.click()
+        if disable_button.is_clicked(event):
+            disable_button.click()
 
     for node in nodes:
         node.update()
@@ -173,6 +184,11 @@ def handle_game(screen, events, mouse_pos, nodes, settings, clear_button):
     tutorial_manager(screen)
     if game.tutorial_flag != 0:
         clear_button.draw(screen)
+        if game.tutorial_flag == 3:
+            disable_button.draw(screen)
+    else:
+        clear_button.is_hovered = False
+        disable_button.is_hovered = False
 
 if __name__ == "__main__":
     main()

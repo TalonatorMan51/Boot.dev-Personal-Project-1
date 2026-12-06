@@ -74,3 +74,8 @@ def res_4k():
 def clear_tutorial():
     game.tutorials_seen.append(game.tutorial_flag)
     game.tutorial_flag = 0
+
+def disable_tutorial():
+    for i in range(game.tutorial_count + 1):
+        game.tutorials_seen.append(i)
+    game.tutorial_flag = 0

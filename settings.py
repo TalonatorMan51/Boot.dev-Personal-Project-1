@@ -19,8 +19,10 @@ class Game:
         self.screen = pygame.display.set_mode((self.SCREEN_WIDTH, self.SCREEN_HEIGHT))
         self.pending_resolution = None
         self.hide_toggle = True #Toggle discovery aspect for dev purposes
+
         self.tutorial_flag = 0
         self.tutorials_seen = []
+        self.tutorial_count = 3
 
         #highest tier tracking
         self.big_tier = 0

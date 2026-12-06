@@ -627,3 +627,16 @@ OR if a T1 gets clicked after seeing the first one. I think...)
 
 
 Well, I got a very late start today so I guess no progress today, which sucks.
+
+
+DAY 27: 12/6/26
+3:38PM: Ok, so currently the first tutorial tells you to click on pure magic for the next tutorial.
+I think I can branch it, if they click on pure magic as requested, it will flash red and pop up the next tutorial explaining pure magic and T1 Nodes.
+But if they choose to ignore that and click on one of the other nodes, I'll pop one up that asks if they want to disable tutorials. They can then 
+choose to activate the next one, or disable all tutorials. So lets figure out how to make that happen.
+
+4:45PM: Wow that was tough. I had to add a bit at the end of main to set is_hovered on clear (and the new disable) to False so it didn't break. (after
+I spent half an hour trying to figure out what happened) then, after I added the disable button it didn't work correctly, and I'm not even certain what 
+I did that fixed that, but it works I guess.
+Anyway we now have 2 new tutorials for Pure and T1s and for ignoring the first one's instructions.
+I think next time we add one for T2s that somehow triggers the first time a T2 becomes available? Might be tough.
