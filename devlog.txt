@@ -640,3 +640,6 @@ I spent half an hour trying to figure out what happened) then, after I added the
 I did that fixed that, but it works I guess.
 Anyway we now have 2 new tutorials for Pure and T1s and for ignoring the first one's instructions.
 I think next time we add one for T2s that somehow triggers the first time a T2 becomes available? Might be tough.
+
+
+I got sick, my brain not quite do thinky good right now :(
